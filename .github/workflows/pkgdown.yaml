@@ -25,7 +25,7 @@ jobs:
       contents: read
       pages: write
       id-token: write
-    uses: seanthimons/baseline/.github/workflows/pkgdown.yaml@11f21b78a4f096ea25c55c55592aa648966d5f9c # v2.3.2
+    uses: seanthimons/baseline/.github/workflows/pkgdown.yaml@3ff5c70279f8801422b6ad298b0e500e7e9f0ffd # v2.5.0
     with:
       # The vignettes are Quarto documents.
       quarto: true
