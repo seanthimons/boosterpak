@@ -12,8 +12,7 @@ is_project_renv_active <- function(root = ".") {
   }
   lib <- renv::paths$library(project = root)
   any(
-    normalizePath(.libPaths(), winslash = "/", mustWork = FALSE) ==
-      normalizePath(lib, winslash = "/", mustWork = FALSE)
+    normalizePath(.libPaths(), winslash = "/", mustWork = FALSE) == normalizePath(lib, winslash = "/", mustWork = FALSE)
   )
 }
 
@@ -500,9 +499,13 @@ repair_unreachable_index_urls <- function(
   # Only entries filed under an extra `Path:` directory, at the locked
   # version, can point nowhere; probe those files themselves.
   nested <- dirname(rows$target) != rows$repodir & !is.na(urls)
-  locked <- vapply(rows$package, function(name) {
-    if (is.null(records[[name]]$Version)) NA_character_ else records[[name]]$Version
-  }, character(1))
+  locked <- vapply(
+    rows$package,
+    function(name) {
+      if (is.null(records[[name]]$Version)) NA_character_ else records[[name]]$Version
+    },
+    character(1)
+  )
   nested <- nested & (rows$version == locked) %in% TRUE
   broken <- nested
   broken[nested] <- !vapply(urls[nested], url_ok, logical(1))
@@ -645,9 +648,15 @@ abort_if_offline_with_missing <- function(
     }
     FALSE
   }
-  missing <- names(records)[!vapply(names(records), function(name) {
-    installed(name, as.character(records[[name]]$Version))
-  }, logical(1))]
+  missing <- names(records)[
+    !vapply(
+      names(records),
+      function(name) {
+        installed(name, as.character(records[[name]]$Version))
+      },
+      logical(1)
+    )
+  ]
   if (length(missing) == 0 || repos_reachable(repos, url_ok)) {
     return(invisible(NULL))
   }

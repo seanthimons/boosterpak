@@ -433,8 +433,14 @@ test_that("check_binary_repos only runs on Linux", {
   expect_named(
     result,
     c(
-      "repo", "name", "package", "version", "status", "package_type",
-      "binary_tag", "binary"
+      "repo",
+      "name",
+      "package",
+      "version",
+      "status",
+      "package_type",
+      "binary_tag",
+      "binary"
     )
   )
 })
@@ -543,9 +549,14 @@ test_that("resolve_pin_repositories matches names, URLs and the single Package M
     Internal = "https://example.test/repo"
   )
   values <- c(
-    "CRAN", "RSPM", "https://packagemanager.posit.co/cran/latest",
-    "https://packagemanager.posit.co/cran/latest/", "Internal",
-    "https://other.test/cran", "", "Missing"
+    "CRAN",
+    "RSPM",
+    "https://packagemanager.posit.co/cran/latest",
+    "https://packagemanager.posit.co/cran/latest/",
+    "Internal",
+    "https://other.test/cran",
+    "",
+    "Missing"
   )
 
   expect_equal(
@@ -827,10 +838,14 @@ test_that("lockfile checks use the binary URL recorded for each snapshot", {
   )
   base <- "https://packagemanager.posit.co/cran/__linux__/manylinux_2_28"
   requests <- mock_lockfile_check(list(
-    "https://packagemanager.posit.co/cran/__linux__/manylinux_2_28/latest/src/contrib" =
-      test_index(c(cli = "3.6.6", duckdb = "1.5.2")),
-    "https://packagemanager.posit.co/cran/__linux__/manylinux_2_28/2026-10-14/src/contrib" =
-      test_index(c(cli = "3.6.6", duckdb = "1.5.2"))
+    "https://packagemanager.posit.co/cran/__linux__/manylinux_2_28/latest/src/contrib" = test_index(c(
+      cli = "3.6.6",
+      duckdb = "1.5.2"
+    )),
+    "https://packagemanager.posit.co/cran/__linux__/manylinux_2_28/2026-10-14/src/contrib" = test_index(c(
+      cli = "3.6.6",
+      duckdb = "1.5.2"
+    ))
   ))
 
   expect_no_warning(result <- check_binary_repos(lockfile = path, verbose = FALSE))
@@ -1133,11 +1148,13 @@ test_that("check_binary_repos sees binaries on Package Manager", {
   skip_if_offline("p3m.dev")
   local_ppm_hosts()
   local_default_download_options()
-  withr::local_options(HTTPUserAgent = sprintf(
-    "R/%s R (%s)",
-    getRversion(),
-    paste(getRversion(), R.version$platform, R.version$arch, R.version$os)
-  ))
+  withr::local_options(
+    HTTPUserAgent = sprintf(
+      "R/%s R (%s)",
+      getRversion(),
+      paste(getRversion(), R.version$platform, R.version$arch, R.version$os)
+    )
+  )
   manylinux <- "https://p3m.dev/cran/__linux__/manylinux_2_28/latest"
   generic <- "https://p3m.dev/cran/latest"
 

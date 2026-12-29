@@ -94,11 +94,14 @@ ensure_rprofile_line <- function(
 
   if (identical(rprofile, "ask")) {
     if (!interactive()) {
-      cli::cli_abort(c(
-        "{.file .Rprofile} does not contain the recommended boosterpak startup setup.",
-        "i" = "Use {.code rprofile = 'yes'} to add it or {.code rprofile = 'no'} to skip repository setup and package/helper auto-sourcing.",
-        ">" = paste(c(expected, block), collapse = "\n")
-      ), call = NULL)
+      cli::cli_abort(
+        c(
+          "{.file .Rprofile} does not contain the recommended boosterpak startup setup.",
+          "i" = "Use {.code rprofile = 'yes'} to add it or {.code rprofile = 'no'} to skip repository setup and package/helper auto-sourcing.",
+          ">" = paste(c(expected, block), collapse = "\n")
+        ),
+        call = NULL
+      )
     }
     answer <- utils::menu(
       c("Yes (recommended)", "No"),

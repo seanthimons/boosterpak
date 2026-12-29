@@ -71,11 +71,14 @@ sync <- function(mode = c("apply", "restore"), root = ".", hydrate = TRUE, verbo
 #' @noRd
 sync_restore <- function(root, verbose = NULL) {
   if (!file.exists(boosters_file(root))) {
-    cli::cli_abort(c(
-      "{.file boosters.toml} does not exist.",
-      "i" = "For lockfile-only projects, call {.code renv::restore()} directly.",
-      "i" = "For boosterpak projects, run {.code boosterpak::init()} first."
-    ), call = NULL)
+    cli::cli_abort(
+      c(
+        "{.file boosters.toml} does not exist.",
+        "i" = "For lockfile-only projects, call {.code renv::restore()} directly.",
+        "i" = "For boosterpak projects, run {.code boosterpak::init()} first."
+      ),
+      call = NULL
+    )
   }
   if (!file.exists(file.path(root, "renv.lock"))) {
     cli::cli_abort("{.file renv.lock} does not exist; cannot restore exact package versions.", call = NULL)
@@ -106,7 +109,9 @@ sync_restore <- function(root, verbose = NULL) {
 #' @noRd
 lockfile_packages <- function(root = ".") {
   path <- file.path(root, "renv.lock")
-  if (!file.exists(path)) return(character(0))
+  if (!file.exists(path)) {
+    return(character(0))
+  }
   lock <- tryCatch(jsonlite::read_json(path), error = function(err) NULL)
   if (is.null(lock) || is.null(lock$Packages)) {
     return(character(0))

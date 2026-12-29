@@ -327,7 +327,7 @@ resolve_remote_pack_selection <- function(packs, discovered, repo, path) {
     return(unique(selected))
   }
 
-  if (!is.character(packs) || length(packs) == 0 || any(!nzchar(packs))) {
+  if (!is.character(packs) || length(packs) == 0 || !all(nzchar(packs))) {
     cli::cli_abort(
       "{.arg packs} must be {.code NULL}, {.val all}, or a non-empty character vector.",
       call = NULL

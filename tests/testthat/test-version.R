@@ -1,5 +1,5 @@
 version_line_index <- function(lines) {
-  which(grepl("^boosters_version = ", lines))
+  grep("^boosters_version = ", lines)
 }
 
 write_stale_version <- function(root, version = "0.0.1") {
@@ -77,7 +77,11 @@ test_that("init refreshes a stale boosters_version and keeps user edits", {
   root <- local_project("yes")
   path <- file.path(root, "boosters.toml")
   lines <- readLines(path, warn = FALSE)
-  lines <- c(lines[seq_len(version_line_index(lines) - 1L)], "# my note", lines[version_line_index(lines):length(lines)])
+  lines <- c(
+    lines[seq_len(version_line_index(lines) - 1L)],
+    "# my note",
+    lines[version_line_index(lines):length(lines)]
+  )
   writeLines(lines, path)
   write_stale_version(root, "0.6.0.9000")
   expect_true(boosterpak:::project_needs_upgrade(root))
@@ -149,7 +153,10 @@ test_that("a user comment above the key does not duplicate the explanation", {
   expect_equal(sum(lines == comment[[1]]), 1L)
   expect_equal(sum(grepl("^# boosters_version", lines)), 1L)
   expect_true("# my note about the record" %in% lines)
-  expect_equal(lines[[version_line_index(lines)]], sprintf('boosters_version = "%s"', boosterpak:::package_version_string()))
+  expect_equal(
+    lines[[version_line_index(lines)]],
+    sprintf('boosters_version = "%s"', boosterpak:::package_version_string())
+  )
   expect_false(boosterpak:::project_needs_upgrade(root))
 })
 

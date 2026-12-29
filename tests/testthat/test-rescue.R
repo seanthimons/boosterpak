@@ -345,13 +345,17 @@ test_that("README documents bootstrap before hidden rescue when boosterpak is ab
   opens <- grep("^``` ?r\\s*$", readme)
   closes <- grep("^```\\s*$", readme)
   expect_gt(length(opens), 0)
-  parses <- vapply(opens, function(open) {
-    close <- closes[closes > open][[1]]
-    !inherits(
-      tryCatch(parse(text = readme[(open + 1L):(close - 1L)]), error = identity),
-      "error"
-    )
-  }, logical(1))
+  parses <- vapply(
+    opens,
+    function(open) {
+      close <- closes[closes > open][[1]]
+      !inherits(
+        tryCatch(parse(text = readme[(open + 1L):(close - 1L)]), error = identity),
+        "error"
+      )
+    },
+    logical(1)
+  )
   expect_true(all(parses))
 })
 

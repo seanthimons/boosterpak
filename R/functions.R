@@ -48,7 +48,7 @@ validate_function_name <- function(name, root = ".") {
     cli::cli_abort(
       c(
         "{.val {name}} is not a known function.",
-        if (!is.null(hint)) "i" = "Did you mean {.val {hint}}?",
+        if (!is.null(hint)) "i" <- "Did you mean {.val {hint}}?",
         "Available functions: {paste(catalog$name, collapse = ', ')}"
       ),
       call = NULL
