@@ -644,9 +644,13 @@ lockfile_summary <- function(lock, repos, repo_names, checked, dates, rewrite = 
     do.call(rbind, repositories)
   } else {
     data.frame(
-      repository = character(), url = character(), pins = integer(),
-      available = integer(), needs_compilation = integer(),
-      not_in_index = integer(), stringsAsFactors = FALSE
+      repository = character(),
+      url = character(),
+      pins = integer(),
+      available = integer(),
+      needs_compilation = integer(),
+      not_in_index = integer(),
+      stringsAsFactors = FALSE
     )
   }
   offenders <- if (length(offenders) > 0) {
@@ -654,9 +658,13 @@ lockfile_summary <- function(lock, repos, repo_names, checked, dates, rewrite = 
     offenders[order(!offenders$needs_compilation, offenders$package), , drop = FALSE]
   } else {
     data.frame(
-      repository = character(), package = character(), pinned = character(),
-      current = character(), available = logical(),
-      needs_compilation = logical(), stringsAsFactors = FALSE
+      repository = character(),
+      package = character(),
+      pinned = character(),
+      current = character(),
+      available = logical(),
+      needs_compilation = logical(),
+      stringsAsFactors = FALSE
     )
   }
   rownames(offenders) <- NULL
@@ -728,8 +736,11 @@ lockfile_snapshot_counts <- function(lock, pins, dates, rewrite = TRUE) {
   }
   if (length(rows) == 0) {
     return(data.frame(
-      repository = character(), date = character(), pins = integer(),
-      available = integer(), stringsAsFactors = FALSE
+      repository = character(),
+      date = character(),
+      pins = integer(),
+      available = integer(),
+      stringsAsFactors = FALSE
     ))
   }
   do.call(rbind, rows)

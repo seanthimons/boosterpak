@@ -209,7 +209,7 @@ abort_unknown_pack <- function(name, packs) {
   hint <- suggest_pack_name(name, packs$name)
   msg <- c(
     "{.val {name}} is not a known pack.",
-    if (!is.null(hint)) "i" = "Did you mean {.val {hint}}?",
+    if (!is.null(hint)) "i" <- "Did you mean {.val {hint}}?",
     "Available packs:",
     " " = "Built-in: {format_pack_group(packs, 'builtin')}",
     " " = "User:     {format_pack_group(packs, 'user')}",
@@ -262,9 +262,7 @@ format_pack_group <- function(packs, scope) {
 #' @noRd
 validate_pack_schema <- function(expected_name, path, data, scope) {
   file_name <- tools::file_path_sans_ext(basename(path))
-  if (
-    !is.character(data$name) || length(data$name) != 1 || !nzchar(data$name)
-  ) {
+  if (!is.character(data$name) || length(data$name) != 1 || !nzchar(data$name)) {
     cli::cli_abort(
       "{.file {path}} must declare a non-empty string {.field name}.",
       call = NULL

@@ -123,7 +123,12 @@ test_that("status separates packages attached on every start from interactive-on
     ),
     file.path(root, "boosters", "packs", "live.toml")
   )
-  boosterpak:::update_declared_array(file.path(root, "boosters.toml"), "packs", "declared", c("core", "example", "live"))
+  boosterpak:::update_declared_array(
+    file.path(root, "boosters.toml"),
+    "packs",
+    "declared",
+    c("core", "example", "live")
+  )
 
   s <- status(root = root, verbose = FALSE)
   messages <- status_messages(root)
@@ -292,7 +297,11 @@ test_that("GitHub token visibility reads GITHUB_PAT or GITHUB_TOKEN without expo
 
   withr::local_envvar(GITHUB_PAT = NA, GITHUB_TOKEN = secret)
   expect_true(status(root = root, verbose = FALSE)$github_token_visible)
-  expect_false(grepl(secret, paste(capture.output(str(status(root = root, verbose = FALSE))), collapse = "\n"), fixed = TRUE))
+  expect_false(grepl(
+    secret,
+    paste(capture.output(str(status(root = root, verbose = FALSE))), collapse = "\n"),
+    fixed = TRUE
+  ))
 })
 
 test_that("gitcreds is consulted only when no GitHub token variable is set", {

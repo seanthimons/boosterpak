@@ -236,14 +236,17 @@ test_that("remove_pack drops child tables that follow an unrelated table", {
   add_pack("fake-attach", root = root, sync = FALSE, verbose = FALSE)
   path <- file.path(root, "boosters.toml")
   lines <- readLines(path, warn = FALSE)
-  writeLines(c(
-    lines,
-    "[extra_section]",
-    "value = 1",
-    "",
-    "[settings.packs.fake-attach.late]",
-    "level = 3"
-  ), path)
+  writeLines(
+    c(
+      lines,
+      "[extra_section]",
+      "value = 1",
+      "",
+      "[settings.packs.fake-attach.late]",
+      "level = 3"
+    ),
+    path
+  )
 
   suppressWarnings(remove_pack("fake-attach", root = root, sync = FALSE, verbose = FALSE))
 
@@ -261,15 +264,18 @@ test_that("remove_pack keeps comments above the next table and drops child table
   add_pack("fake-attach", root = root, sync = FALSE, verbose = FALSE)
   path <- file.path(root, "boosters.toml")
   lines <- readLines(path, warn = FALSE)
-  writeLines(c(
-    lines,
-    "[settings.packs.fake-attach.nested]",
-    "level = 2",
-    "",
-    "# Describes the table below.",
-    "[extra_section]",
-    "value = 1"
-  ), path)
+  writeLines(
+    c(
+      lines,
+      "[settings.packs.fake-attach.nested]",
+      "level = 2",
+      "",
+      "# Describes the table below.",
+      "[extra_section]",
+      "value = 1"
+    ),
+    path
+  )
 
   suppressWarnings(remove_pack("fake-attach", root = root, sync = FALSE, verbose = FALSE))
 
@@ -327,8 +333,10 @@ test_that("remove_pack reports packages left in renv.lock unless verbose is FALS
   expect_true(any(grepl("boosterpak does not change", message_lines, fixed = TRUE)))
   expect_true(any(grepl("renv::snapshot()", message_lines, fixed = TRUE)))
   expect_true(any(grepl("renv::remove()", message_lines, fixed = TRUE)))
-  expect_false(any(grepl("boosterpak does not change", message_lines, fixed = TRUE) &
-    grepl("renv::snapshot()", message_lines, fixed = TRUE)))
+  expect_false(any(
+    grepl("boosterpak does not change", message_lines, fixed = TRUE) &
+      grepl("renv::snapshot()", message_lines, fixed = TRUE)
+  ))
   expect_no_message(
     remove_pack("fake-attach", root = quiet_root, sync = FALSE, verbose = FALSE)
   )
@@ -353,14 +361,17 @@ test_that("remove_pack does not mistake a nested array line for a table header",
   write_removal_pack(root, "fake-attach")
   add_pack("fake-attach", root = root, sync = FALSE, verbose = FALSE)
   path <- file.path(root, "boosters.toml")
-  writeLines(c(
-    readLines(path, warn = FALSE),
-    "[settings.packs.fake-attach.late]",
-    "points = [",
-    "  [1, 2]",
-    "]",
-    "more = 1"
-  ), path)
+  writeLines(
+    c(
+      readLines(path, warn = FALSE),
+      "[settings.packs.fake-attach.late]",
+      "points = [",
+      "  [1, 2]",
+      "]",
+      "more = 1"
+    ),
+    path
+  )
 
   suppressWarnings(remove_pack("fake-attach", root = root, sync = FALSE, verbose = FALSE))
 
@@ -376,17 +387,20 @@ test_that("remove_pack keeps tables with quoted or numeric keys that follow its 
   write_removal_pack(root, "fake-attach")
   add_pack("fake-attach", root = root, sync = FALSE, verbose = FALSE)
   path <- file.path(root, "boosters.toml")
-  writeLines(c(
-    readLines(path, warn = FALSE),
-    "[settings.packs.fake-attach.late]",
-    "level = 3",
-    "",
-    '[tool."github.com/x"]',
-    "keep_quoted = 1",
-    "",
-    "[2024]",
-    "keep_numeric = 1"
-  ), path)
+  writeLines(
+    c(
+      readLines(path, warn = FALSE),
+      "[settings.packs.fake-attach.late]",
+      "level = 3",
+      "",
+      '[tool."github.com/x"]',
+      "keep_quoted = 1",
+      "",
+      "[2024]",
+      "keep_numeric = 1"
+    ),
+    path
+  )
 
   suppressWarnings(remove_pack("fake-attach", root = root, sync = FALSE, verbose = FALSE))
 

@@ -486,7 +486,8 @@ test_that("Linux binary rewrite covers p3m.dev and any repository name", {
     Old = "https://packagemanager.rstudio.com/cran/latest"
   )
   withr::local_options(list(
-    repos = repos, renv.config.repos.override = NULL,
+    repos = repos,
+    renv.config.repos.override = NULL,
     HTTPUserAgent = "custom"
   ))
 
@@ -1003,12 +1004,15 @@ test_that("the post-activation guard never loads renv from the library", {
   line <- boosterpak:::rprofile_ppm_linux_binary_line(include_renv = FALSE, renv_ppm = TRUE)
   script <- tempfile(fileext = ".R")
   on.exit(unlink(script), add = TRUE)
-  writeLines(c(
-    'options(repos = c(CRAN = "https://packagemanager.posit.co/cran/latest"))',
-    line,
-    'cat(sprintf("renv loaded: %s\\n", isNamespaceLoaded("renv")))',
-    'cat(sprintf("repos: %s\\n", getOption("repos")[["CRAN"]]))'
-  ), script)
+  writeLines(
+    c(
+      'options(repos = c(CRAN = "https://packagemanager.posit.co/cran/latest"))',
+      line,
+      'cat(sprintf("renv loaded: %s\\n", isNamespaceLoaded("renv")))',
+      'cat(sprintf("repos: %s\\n", getOption("repos")[["CRAN"]]))'
+    ),
+    script
+  )
   rscript <- file.path(R.home("bin"), if (.Platform$OS.type == "windows") "Rscript.exe" else "Rscript")
 
   # The child process sees the same libraries as this session, so renv is

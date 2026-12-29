@@ -328,7 +328,14 @@ test_that("sync restore does not hydrate", {
   root <- withr::local_tempdir()
   init(root = root, renv = "no", rprofile = "no", verbose = FALSE)
   jsonlite::write_json(
-    list(R = list(Version = "4.5.1"), Packages = list(pak = list(Package = "pak"), renv = list(Package = "renv"), boosterpak = list(Package = "boosterpak"))),
+    list(
+      R = list(Version = "4.5.1"),
+      Packages = list(
+        pak = list(Package = "pak"),
+        renv = list(Package = "renv"),
+        boosterpak = list(Package = "boosterpak")
+      )
+    ),
     file.path(root, "renv.lock"),
     auto_unbox = TRUE
   )

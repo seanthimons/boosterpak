@@ -196,9 +196,7 @@ portable_pin <- function(
       ))
     }
   }
-  if (
-    !is.character(sha) || length(sha) != 1L || !grepl("^[0-9a-f]{40}$", sha)
-  ) {
+  if (!is.character(sha) || length(sha) != 1L || !grepl("^[0-9a-f]{40}$", sha)) {
     cli::cli_abort(
       "{.arg ref} must be a full 40-character lowercase commit SHA."
     )

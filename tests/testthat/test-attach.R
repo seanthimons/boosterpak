@@ -10,18 +10,24 @@ test_that("default attach resolves pack packages but excludes workflow packages"
 test_that("pack attach true and false resolve explicitly", {
   root <- withr::local_tempdir()
   init(root = root, renv = "no", rprofile = "no", verbose = FALSE)
-  writeLines(c(
-    'name = "yesattach"',
-    'description = "Attach direct package."',
-    'packages = ["cli"]',
-    "attach = true"
-  ), file.path(root, "boosters", "packs", "yesattach.toml"))
-  writeLines(c(
-    'name = "noattach"',
-    'description = "Install without attach."',
-    'packages = ["glue"]',
-    "attach = false"
-  ), file.path(root, "boosters", "packs", "noattach.toml"))
+  writeLines(
+    c(
+      'name = "yesattach"',
+      'description = "Attach direct package."',
+      'packages = ["cli"]',
+      "attach = true"
+    ),
+    file.path(root, "boosters", "packs", "yesattach.toml")
+  )
+  writeLines(
+    c(
+      'name = "noattach"',
+      'description = "Install without attach."',
+      'packages = ["glue"]',
+      "attach = false"
+    ),
+    file.path(root, "boosters", "packs", "noattach.toml")
+  )
   boosterpak:::update_declared_array(file.path(root, "boosters.toml"), "packs", "declared", c("yesattach", "noattach"))
 
   expect_equal(boosterpak:::resolve_config_attach_packages(boosterpak:::read_config(root), root), "cli")
@@ -33,7 +39,9 @@ test_that("attach declared can explicitly add workflow packages", {
   path <- file.path(root, "boosters.toml")
   lines <- readLines(path, warn = FALSE)
   attach_section <- grep("^\\[attach\\]$", lines)
-  lines[attach_section + grep("^declared =", lines[(attach_section + 1):length(lines)])[1]] <- 'declared = ["boosterpak"]'
+  lines[
+    attach_section + grep("^declared =", lines[(attach_section + 1):length(lines)])[1]
+  ] <- 'declared = ["boosterpak"]'
   writeLines(lines, path)
   config <- boosterpak:::read_config(root)
 
@@ -64,12 +72,15 @@ test_that("attach exclude and install exclude remove startup packages", {
 test_that("pack attach vector writes deterministic library calls", {
   root <- withr::local_tempdir()
   init(root = root, renv = "no", rprofile = "no", verbose = FALSE)
-  writeLines(c(
-    'name = "selected"',
-    'description = "Attach selected package."',
-    'packages = ["cli", "glue"]',
-    'attach = ["glue"]'
-  ), file.path(root, "boosters", "packs", "selected.toml"))
+  writeLines(
+    c(
+      'name = "selected"',
+      'description = "Attach selected package."',
+      'packages = ["cli", "glue"]',
+      'attach = ["glue"]'
+    ),
+    file.path(root, "boosters", "packs", "selected.toml")
+  )
   boosterpak:::update_declared_array(file.path(root, "boosters.toml"), "packs", "declared", "selected")
 
   path <- write_attach(root, verbose = FALSE)
@@ -188,12 +199,15 @@ test_that("attach file attaches each package and reports missing ones in one lin
     file.path(root, "boosters", "attach.R")
   )
 
-  out <- run_r_script(root, c(
-    'source(file.path("boosters", "attach.R"))',
-    'cat("startup finished\\n")',
-    'cat(sprintf("objects: %d\\n", length(ls(all.names = TRUE))))',
-    'cat(sprintf("tools attached: %s\\n", "package:tools" %in% search()))'
-  ))
+  out <- run_r_script(
+    root,
+    c(
+      'source(file.path("boosters", "attach.R"))',
+      'cat("startup finished\\n")',
+      'cat(sprintf("objects: %d\\n", length(ls(all.names = TRUE))))',
+      'cat(sprintf("tools attached: %s\\n", "package:tools" %in% search()))'
+    )
+  )
 
   expect_null(attr(out, "status"))
   expect_true("startup finished" %in% out)
@@ -216,12 +230,15 @@ test_that("startup hook still sources fn files when attaching fails", {
     file.path(root, "boosters", "fn_boosterpak_test.R")
   )
 
-  out <- run_r_script(root, c(
-    # Every library() call fails, as a broken installed package would.
-    'library <- function(...) stop("simulated load failure")',
-    boosterpak:::rprofile_startup_block(),
-    'cat(sprintf("fn defined: %s\\n", exists("boosterpak_test_fn")))'
-  ))
+  out <- run_r_script(
+    root,
+    c(
+      # Every library() call fails, as a broken installed package would.
+      'library <- function(...) stop("simulated load failure")',
+      boosterpak:::rprofile_startup_block(),
+      'cat(sprintf("fn defined: %s\\n", exists("boosterpak_test_fn")))'
+    )
+  )
 
   expect_true("fn defined: TRUE" %in% out)
   expect_true(any(grepl("failed to load (tools)", out, fixed = TRUE)))
@@ -255,7 +272,9 @@ test_that("generated attach file keeps attaching after one package fails to load
   env$library <- function(package, ...) {
     name <- as.character(substitute(package))
     attached <<- c(attached, name)
-    if (identical(name, "tools")) stop("boom")
+    if (identical(name, "tools")) {
+      stop("boom")
+    }
     invisible(NULL)
   }
 

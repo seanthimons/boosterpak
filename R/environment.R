@@ -121,9 +121,7 @@ add_public_cran_fallback <- function() {
   }
   repos <- getOption("repos")
   override <- renv::config$repos.override()
-  if (
-    !public_primary(repos) || (!is.null(override) && !public_primary(override))
-  ) {
+  if (!public_primary(repos) || (!is.null(override) && !public_primary(override))) {
     return(invisible(NULL))
   }
   if (!any(names(repos) == "CRAN_fallback")) {

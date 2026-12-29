@@ -18,7 +18,7 @@ geo_mean <- function(x, na.rm = FALSE) {
   if (na.rm) {
     x <- x[!is.na(x)]
   }
-  if (any(is.na(x))) {
+  if (anyNA(x)) {
     return(NA_real_)
   }
   if (length(x) == 0 || any(x <= 0)) {

@@ -33,11 +33,14 @@ init_test_repo <- function() {
 write_flat_remote_pack <- function(repo, name, packages = character(), path = ".") {
   dir <- file.path(repo, path)
   dir.create(dir, recursive = TRUE, showWarnings = FALSE)
-  writeLines(c(
-    sprintf('name = "%s"', name),
-    sprintf('description = "%s pack"', name),
-    sprintf("packages = [%s]", paste(sprintf('"%s"', packages), collapse = ", "))
-  ), file.path(dir, sprintf("%s.toml", name)))
+  writeLines(
+    c(
+      sprintf('name = "%s"', name),
+      sprintf('description = "%s pack"', name),
+      sprintf("packages = [%s]", paste(sprintf('"%s"', packages), collapse = ", "))
+    ),
+    file.path(dir, sprintf("%s.toml", name))
+  )
 }
 
 write_function_remote_pack <- function(repo, name, function_name, body, hook = FALSE, path = ".") {

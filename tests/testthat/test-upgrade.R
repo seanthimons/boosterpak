@@ -237,10 +237,14 @@ test_that("upgrade_project aborts without boosters.toml and does not write", {
 
 test_that("lockfile preview helpers read both lockfile repository layouts", {
   expect_equal(
-    boosterpak:::lockfile_cran_url(list(R = list(Repositories = list(
-      list(Name = "CRAN", URL = "https://cran.rstudio.com"),
-      list(Name = "BioCsoft", URL = "https://bioc.example")
-    )))),
+    boosterpak:::lockfile_cran_url(list(
+      R = list(
+        Repositories = list(
+          list(Name = "CRAN", URL = "https://cran.rstudio.com"),
+          list(Name = "BioCsoft", URL = "https://bioc.example")
+        )
+      )
+    )),
     "https://cran.rstudio.com"
   )
   expect_equal(
@@ -567,8 +571,20 @@ test_that("call_renv_snapshot strips Linux URLs and Platform tags from the lockf
       Repositories = list(list(Name = "CRAN", URL = generic))
     ),
     Packages = list(
-      cli = list(Package = "cli", Version = "3.6.6", Source = "Repository", Repository = manylinux, Platform = platform),
-      rlang = list(Package = "rlang", Version = "1.2.0", Source = "Repository", Repository = "CRAN", Platform = platform),
+      cli = list(
+        Package = "cli",
+        Version = "3.6.6",
+        Source = "Repository",
+        Repository = manylinux,
+        Platform = platform
+      ),
+      rlang = list(
+        Package = "rlang",
+        Version = "1.2.0",
+        Source = "Repository",
+        Repository = "CRAN",
+        Platform = platform
+      ),
       here = list(Package = "here", Version = "1.0.2", Source = "Repository", Repository = generic),
       jsonlite = list(Package = "jsonlite", Version = "2.0.0", Source = "Repository", Repository = "CRAN"),
       other = list(Package = "other", Version = "1.0.0", Source = "Repository", Repository = "https://example.org/cran")
@@ -615,9 +631,29 @@ test_that("normalize_lockfile_platform drops packages that ship with R", {
   lock <- list(
     R = list(Version = "4.6.1", Repositories = list(list(Name = "CRAN", URL = "https://cran.rstudio.com/"))),
     Packages = list(
-      MASS = list(Package = "MASS", Version = "7.3-65", Source = "Repository", Repository = "CRAN", Priority = "recommended"),
-      lattice = list(Package = "lattice", Version = "0.23-0", Source = "Repository", Repository = "CRAN", Priority = "recommended"),
-      class = list(Package = "class", Version = "7.3-23", Source = "GitHub", RemoteType = "github", RemoteUsername = "cran", RemoteRepo = "class", RemoteSha = "0123456789abcdef0123456789abcdef01234567"),
+      MASS = list(
+        Package = "MASS",
+        Version = "7.3-65",
+        Source = "Repository",
+        Repository = "CRAN",
+        Priority = "recommended"
+      ),
+      lattice = list(
+        Package = "lattice",
+        Version = "0.23-0",
+        Source = "Repository",
+        Repository = "CRAN",
+        Priority = "recommended"
+      ),
+      class = list(
+        Package = "class",
+        Version = "7.3-23",
+        Source = "GitHub",
+        RemoteType = "github",
+        RemoteUsername = "cran",
+        RemoteRepo = "class",
+        RemoteSha = "0123456789abcdef0123456789abcdef01234567"
+      ),
       boot = list(Package = "boot", Source = "Repository", Repository = "CRAN"),
       cli = list(Package = "cli", Version = "3.6.6", Source = "Repository", Repository = "CRAN")
     )
@@ -665,8 +701,11 @@ test_that("renv_ppm_handling_enabled reads renv's own setting and fails closed",
 test_that("pin_github_commits drops RemotePkgRef only from SHA-pinned GitHub records", {
   records <- list(
     pinned = list(
-      Package = "pinned", RemoteType = "github", RemotePkgRef = "o/r@main",
-      RemoteRef = "main", RemoteSha = "09a023286cde3d66755a2a2f2033156c85da142e"
+      Package = "pinned",
+      RemoteType = "github",
+      RemotePkgRef = "o/r@main",
+      RemoteRef = "main",
+      RemoteSha = "09a023286cde3d66755a2a2f2033156c85da142e"
     ),
     no_sha = list(Package = "no_sha", RemoteType = "github", RemotePkgRef = "o/r@main"),
     empty_sha = list(Package = "empty_sha", RemoteType = "github", RemotePkgRef = "o/r@main", RemoteSha = ""),
@@ -699,10 +738,16 @@ test_that("call_renv_restore restores from the pinned lockfile object", {
   )
   local_mocked_bindings(
     lockfile_read = function(...) {
-      list(Packages = list(boosterpak = list(
-        Package = "boosterpak", RemoteType = "github",
-        RemotePkgRef = "o/r@main", RemoteSha = "abc123"
-      )))
+      list(
+        Packages = list(
+          boosterpak = list(
+            Package = "boosterpak",
+            RemoteType = "github",
+            RemotePkgRef = "o/r@main",
+            RemoteSha = "abc123"
+          )
+        )
+      )
     },
     restore = function(...) restore_args <<- list(...),
     .package = "renv"
@@ -773,7 +818,9 @@ test_that("call_renv_restore drops packages that ship with R and portable-izes U
           Matrix = list(Package = "Matrix", Version = "1.7-5", Source = "Repository", Repository = "CRAN"),
           lattice = list(Package = "lattice", Version = "0.23-1", Source = "Repository", Repository = "CRAN"),
           magick = list(
-            Package = "magick", Version = "2.9.1", Source = "Repository",
+            Package = "magick",
+            Version = "2.9.1",
+            Source = "Repository",
             Repository = "https://packagemanager.posit.co/cran/__linux__/manylinux_2_28/2026-10-16"
           )
         )
@@ -875,18 +922,28 @@ test_that("repair_unreachable_index_urls repairs URLs without dropping locked ve
   row <- function(package, version, path = NULL) {
     target <- paste0("bin/windows/contrib/4.6/", if (!is.null(path)) paste0(path, "/"), package, "_", version, ".zip")
     data.frame(
-      package = package, version = version, platform = "x86_64-w64-mingw32",
-      repodir = "bin/windows/contrib/4.6", target = target,
-      sources = I(list(paste0("https://repo/", target))), stringsAsFactors = FALSE
+      package = package,
+      version = version,
+      platform = "x86_64-w64-mingw32",
+      repodir = "bin/windows/contrib/4.6",
+      target = target,
+      sources = I(list(paste0("https://repo/", target))),
+      stringsAsFactors = FALSE
     )
   }
   rows <- rbind(
-    row("foreign", "0.8-92", "4.6.2/Recommended"), row("foreign", "0.8-92"),
+    row("foreign", "0.8-92", "4.6.2/Recommended"),
+    row("foreign", "0.8-92"),
     row("MASS", "7.3-66", "4.6.2/Recommended"),
     row("cli", "3.6.0")
   )
   rec <- function(v) list(Version = v, Source = "Repository")
-  records <- list(foreign = rec("0.8-92"), MASS = rec("7.3-66"), cli = rec("3.6.0"), mine = list(Version = "1", Source = "GitHub"))
+  records <- list(
+    foreign = rec("0.8-92"),
+    MASS = rec("7.3-66"),
+    cli = rec("3.6.0"),
+    mine = list(Version = "1", Source = "GitHub")
+  )
   bad_dir_ok <- function(url) !grepl("Recommended", url)
 
   repos <- c(PPM = "https://repo")
@@ -904,11 +961,19 @@ test_that("repair_unreachable_index_urls repairs URLs without dropping locked ve
   expect_equal(repair_unreachable_index_urls(records, function(p) stop("offline"), bad_dir_ok, repos), records)
   expect_equal(repair_unreachable_index_urls(list(), function(p) rows, bad_dir_ok, repos), list())
   # offline: first-repository probe fails, so nothing is asked of pak or dropped
-  expect_equal(repair_unreachable_index_urls(records, function(p) stop("must not run"), function(url) FALSE, repos), records)
+  expect_equal(
+    repair_unreachable_index_urls(records, function(p) stop("must not run"), function(url) FALSE, repos),
+    records
+  )
   expect_equal(repair_unreachable_index_urls(records, function(p) rows, bad_dir_ok, character()), records)
   # one repository down: pak's index update could hang, so leave records alone
   expect_equal(
-    repair_unreachable_index_urls(records, function(p) stop("must not run"), function(url) grepl("repo/", url), c(PPM = "https://repo", U = "https://down")),
+    repair_unreachable_index_urls(
+      records,
+      function(p) stop("must not run"),
+      function(url) grepl("repo/", url),
+      c(PPM = "https://repo", U = "https://down")
+    ),
     records
   )
 
@@ -917,16 +982,29 @@ test_that("repair_unreachable_index_urls repairs URLs without dropping locked ve
   odd$sources[[4]] <- character()
   probed <- character()
   expect_no_error(suppressWarnings(suppressMessages(
-    out <- repair_unreachable_index_urls(records, function(p) odd, function(url) {
-      probed <<- c(probed, url)
-      bad_dir_ok(url)
-    }, c(PPM = "https://repo/"))
+    out <- repair_unreachable_index_urls(
+      records,
+      function(p) odd,
+      function(url) {
+        probed <<- c(probed, url)
+        bad_dir_ok(url)
+      },
+      c(PPM = "https://repo/")
+    )
   )))
   expect_equal(probed[[1]], "https://repo/src/contrib/PACKAGES")
   expect_equal(out$foreign$Source, "URL")
 
   # a nested file that opens is left alone even with no PACKAGES beside it
-  expect_equal(repair_unreachable_index_urls(records, function(p) rows, function(url) !grepl("PACKAGES$", url) || grepl("src/contrib", url), repos), records)
+  expect_equal(
+    repair_unreachable_index_urls(
+      records,
+      function(p) rows,
+      function(url) !grepl("PACKAGES$", url) || grepl("src/contrib", url),
+      repos
+    ),
+    records
+  )
 })
 
 test_that("repos_reachable checks any or all repositories", {

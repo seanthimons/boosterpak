@@ -162,9 +162,7 @@ remove_pack_settings_sections <- function(path, pack_names) {
       sprintf("[settings.packs.%s.", pack_name),
       sprintf('[settings.packs."%s".', pack_name)
     )
-    owned <- headers %in% targets |
-      startsWith(headers, child_prefixes[[1]]) |
-      startsWith(headers, child_prefixes[[2]])
+    owned <- headers %in% targets | startsWith(headers, child_prefixes[[1]]) | startsWith(headers, child_prefixes[[2]])
     # Owned tables are matched wherever they appear, so a child table that
     # follows an unrelated table is removed along with the parent.
     # Only lines shaped like a TOML table header count, so a line inside a
@@ -175,7 +173,7 @@ remove_pack_settings_sections <- function(path, pack_names) {
       key,
       key
     )
-    table_lines <- which(grepl(header_pattern, headers))
+    table_lines <- grep(header_pattern, headers)
     drop <- rep(FALSE, length(lines))
     for (k in seq_along(table_lines)) {
       first <- table_lines[[k]]

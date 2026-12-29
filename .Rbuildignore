@@ -20,3 +20,7 @@
 ^_pkgdown[.]yml$
 ^cran-comments[.]md$
 ^[.][.]Rcheck$
+^air\.toml$
+^jarl\.toml$
+^\.pre-commit-config\.yaml$
+^\.git-blame-ignore-revs$
